@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Japanese Color Palette */
+  --color-primary: #8B4513;        /* Saddle Brown - Wood/Earth */
+  --color-primary-foreground: #F5F5F5;
+  --color-secondary: #B22222;      /* Firebrick Red - Torii Gate */
+  --color-secondary-foreground: #F5F5F5;
+  --color-accent: #556B2F;         /* Dark Olive Green - Nature */
+  --color-accent-foreground: #F5F5F5;
+  --color-info: #4682B4;           /* Steel Blue - Water/Sky */
+  
+  /* Neutral Colors */
+  --color-background: #F5F5F5;     /* Off-White / Washi Paper */
+  --color-foreground: #2F4F4F;     /* Dark Slate Gray - Primary Text */
+  --color-muted: #E8E8E8;          /* Light Gray - Subtle Backgrounds */
+  --color-muted-foreground: #696969; /* Dim Gray - Secondary Text */
+  --color-border: #E8E8E8;         /* Light Gray - Borders */
+  --color-input: #FFFFFF;          /* White - Input Backgrounds */
+  
+  /* Card Colors */
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2F4F4F;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2F4F4F;
+  
+  /* Functional Colors */
+  --color-destructive: #DC2626;
+  --color-ring: #8B4513;           /* Primary color for focus rings */
+  
+  /* Chart Colors (Optional) */
+  --color-chart-1: #8B4513;        /* Brown */
+  --color-chart-2: #B22222;        /* Red */
+  --color-chart-3: #556B2F;        /* Green */
+  --color-chart-4: #4682B4;        /* Blue */
+  --color-chart-5: #696969;        /* Gray */
+  
+  /* Sidebar Colors */
+  --color-sidebar: #F5F5F5;
+  --color-sidebar-foreground: #2F4F4F;
+  --color-sidebar-primary: #8B4513;
+  --color-sidebar-primary-foreground: #F5F5F5;
+  --color-sidebar-accent: #E8E8E8;
+  --color-sidebar-accent-foreground: #2F4F4F;
+  --color-sidebar-border: #E8E8E8;
+  --color-sidebar-ring: #8B4513;
+
+  /* Japanese Typography - Now using Next.js font variables */
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Times New Roman', serif;
+  --font-mono: var(--font-japanese-sans), monospace;
+  
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+/* Dark Mode Japanese Theme */
+.dark {
+  --color-background: #1A1A1A;     /* Deep Charcoal */
+  --color-foreground: #E8E8E8;     /* Light Gray */
+  --color-card: #2D2D2D;           /* Dark Card */
+  --color-card-foreground: #E8E8E8;
+  --color-popover: #2D2D2D;
+  --color-popover-foreground: #E8E8E8;
+  --color-primary: #A0522D;        /* Lighter Brown for dark mode */
+  --color-primary-foreground: #E8E8E8;
+  --color-secondary: #CD5C5C;      /* Lighter Red for dark mode */
+  --color-secondary-foreground: #E8E8E8;
+  --color-muted: #2D2D2D;
+  --color-muted-foreground: #A0A0A0;
+  --color-accent: #6B8E23;         /* Lighter Green for dark mode */
+  --color-accent-foreground: #E8E8E8;
+  --color-border: #404040;
+  --color-input: #2D2D2D;
+  --color-ring: #A0522D;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Japanese Typography Classes */
+  .font-japanese-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-japanese-sans {
+    font-family: var(--font-japanese-sans);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+
+  /* Selection Colors */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+  
+  ::-moz-selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* Focus States */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Smooth transitions for interactive elements */
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    transition: all 0.2s ease-in-out;
+  }
+}
+
+@layer utilities {
+  /* Japanese-inspired utility classes */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .bg-washi {
+    background-color: var(--color-background);
+  }
+  
+  .bg-shoji {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+  }
+  
+  .border-wabi {
+    border-color: var(--color-border);
+  }
+  
+  /* Minimal shadow for depth */
+  .shadow-wabi {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-kanso {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Print Styles */
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
